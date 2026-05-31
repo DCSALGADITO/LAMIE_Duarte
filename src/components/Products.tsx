@@ -1,10 +1,14 @@
-import { PR } from '../utils/products';
+import { PR, Product } from '../utils/products';
 
-function Products({ addToCart }) {
+export interface ProductsProps {
+  addToCart: (id: string) => void;
+}
+
+const Products: React.FC<ProductsProps> = ({ addToCart }) => {
   return (
     <section id="products">
       <div className="prod-grid">
-        {Object.values(PR).map((product) => (
+        {Object.values(PR).map((product: Product) => (
           <div key={product.id} className={`pcard ${product.id}`}>
             <div className="pcard-in">
               <div className="ptop">
@@ -30,6 +34,6 @@ function Products({ addToCart }) {
       </div>
     </section>
   );
-}
+};
 
 export default Products;
