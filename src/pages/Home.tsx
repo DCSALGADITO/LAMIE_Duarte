@@ -4,7 +4,12 @@ import HomeComicBoutique from '../components/HomeComicBoutique';
 import HomeImpact from '../components/HomeImpact';
 import Reviews from '../components/Reviews';
 
-function Home({ cart, addToCart }) {
+export interface HomeProps {
+  cart: Record<string, number>;
+  addToCart: (id: string) => void;
+}
+
+const Home: React.FC<HomeProps> = ({ cart, addToCart }) => {
   return (
     <>
       <Hero />
@@ -14,6 +19,6 @@ function Home({ cart, addToCart }) {
       <Reviews />
     </>
   );
-}
+};
 
 export default Home;
