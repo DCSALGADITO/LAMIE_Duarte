@@ -1,7 +1,13 @@
-import React from 'react';
+interface Review {
+  id: number;
+  name: string;
+  role: string;
+  text: string;
+  rating: number;
+}
 
-function Reviews() {
-  const baseReviews = [
+const Reviews: React.FC = () => {
+  const baseReviews: Review[] = [
     { id: 1, name: "Julien M.", role: "Amateur de bières", text: "Une bière qui a du goût et du sens ! La Blanche est super rafraîchissante, je recommande vivement.", rating: 5 },
     { id: 2, name: "Sophie T.", role: "Cliente engagée", text: "L'IPA est vraiment réussie. L'amertume est parfaitement maîtrisée et le concept anti-gaspi est génial.", rating: 5 },
     { id: 3, name: "Marc D.", role: "Caviste indépendant", text: "Mes clients adorent le concept et le goût. Une vraie belle découverte brassicole en Île-de-France !", rating: 5 },
@@ -12,7 +18,7 @@ function Reviews() {
   ];
 
   // Duplicate the array to create a seamless infinite scrolling loop
-  const reviews = [...baseReviews, ...baseReviews];
+  const reviews: Review[] = [...baseReviews, ...baseReviews];
 
   return (
     <section id="reviews" className="rv">
@@ -22,7 +28,7 @@ function Reviews() {
       </div>
       <div className="rev-marquee-container">
         <div className="rev-track">
-          {reviews.map((rev, index) => (
+          {reviews.map((rev: Review, index: number) => (
             <div key={`${rev.id}-${index}`} className="rev-card stg">
               <div className="rev-stars">
                 {"★".repeat(rev.rating)}{"☆".repeat(5 - rev.rating)}
@@ -38,6 +44,6 @@ function Reviews() {
       </div>
     </section>
   );
-}
+};
 
 export default Reviews;
