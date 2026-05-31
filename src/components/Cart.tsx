@@ -1,7 +1,14 @@
-import { PR } from '../utils/products';
+import { PR, Product } from '../utils/products';
 import { Link } from 'react-router-dom';
 
-function Cart({ isOpen, closeCart, cart, updQty }) {
+export interface CartProps {
+  isOpen: boolean;
+  closeCart: () => void;
+  cart: Record<string, number>;
+  updQty: (id: string, delta: number) => void;
+}
+
+const Cart: React.FC<CartProps> = ({ isOpen, closeCart, cart, updQty }) => {
   const items = Object.entries(cart);
   const qty = items.reduce((sum, [, q]) => sum + q, 0);
   const total = items.reduce((sum, [id, q]) => sum + PR[id].price * q, 0);
@@ -12,7 +19,7 @@ function Cart({ isOpen, closeCart, cart, updQty }) {
         <h3 className="ch-t">Mon panier</h3>
         <button className="ch-x" onClick={closeCart}>×</button>
       </div>
-      
+
       <div className="cb" id="cbody">
         {qty === 0 ? (
           <div className="c-nil" id="cnil">
@@ -20,7 +27,7 @@ function Cart({ isOpen, closeCart, cart, updQty }) {
           </div>
         ) : (
           items.map(([id, q]) => {
-            const product = PR[id];
+            const product: Product = PR[id];
             return (
               <div className="cit" key={id}>
                 <img src={product.img} className="ci-img" alt={product.name} />
@@ -63,6 +70,6 @@ function Cart({ isOpen, closeCart, cart, updQty }) {
       </div>
     </div>
   );
-}
+};
 
 export default Cart;
