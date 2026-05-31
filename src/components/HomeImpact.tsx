@@ -1,6 +1,4 @@
-import React from 'react';
-
-function HomeImpact() {
+const HomeImpact: React.FC = () => {
   return (
     <section id="home-impact" className="rv">
       <div className="hi-top">
@@ -22,7 +20,7 @@ function HomeImpact() {
             <span className="badge-dot"></span> IMPACT ENVIRONNEMENTAL
           </div>
           <h3 className="hi-col-title"><span className="text-noir">ANTI</span> <span className="text-green">GASPI</span></h3>
-          
+
           <div className="hi-list">
             <div className="hi-item">
               <div className="hi-item-val text-green">12 L</div>
@@ -46,7 +44,7 @@ function HomeImpact() {
             <span className="badge-dot"></span> IMPACT SOCIAL
           </div>
           <h3 className="hi-col-title"><span className="text-noir">QUI A DU</span> <span className="text-pink">SENS</span></h3>
-          
+
           <div className="hi-list">
             <div className="hi-item">
               <div className="hi-item-val text-pink">2</div>
@@ -65,6 +63,6 @@ function HomeImpact() {
       </div>
     </section>
   );
-}
+};
 
 export default HomeImpact;
