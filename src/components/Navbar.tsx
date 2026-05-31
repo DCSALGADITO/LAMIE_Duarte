@@ -1,11 +1,16 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import logoSVG from '../assets/images/LOGOS/LOGO_LAMIE_HORIZONTAL/NOIR/LOGO_LAMIE_HORIZONTAL.svg';
 import cartIcon from '../assets/images/UTILE/cart.svg';
 
-function Navbar({ cartItemsCount, openCart }) {
-  const [isUp, setIsUp] = useState(false);
-  const [navBg, setNavBg] = useState(null);
+export interface NavbarProps {
+  cartItemsCount: number;
+  openCart: () => void;
+}
+
+const Navbar: React.FC<NavbarProps> = ({ cartItemsCount, openCart }) => {
+  const [isUp, setIsUp] = useState<boolean>(false);
+  const [navBg, setNavBg] = useState<string | null>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -16,12 +21,14 @@ function Navbar({ cartItemsCount, openCart }) {
   }, []);
 
   useEffect(() => {
-    const handleBgChange = (e) => setNavBg(e.detail);
+    const handleBgChange = (e: Event) => setNavBg((e as CustomEvent<string>).detail);
     window.addEventListener('heroBgChange', handleBgChange);
     return () => window.removeEventListener('heroBgChange', handleBgChange);
   }, []);
 
-  const navStyle = isUp && navBg ? { background: navBg, transition: 'background 0.8s ease, padding 0.3s' } : {};
+  const navStyle: CSSProperties = isUp && navBg
+    ? { background: navBg, transition: 'background 0.8s ease, padding 0.3s' }
+    : {};
 
   return (
     <nav id="nav" className={isUp ? 'up' : ''} style={navStyle}>
@@ -44,6 +51,6 @@ function Navbar({ cartItemsCount, openCart }) {
       </div>
     </nav>
   );
-}
+};
 
 export default Navbar;
