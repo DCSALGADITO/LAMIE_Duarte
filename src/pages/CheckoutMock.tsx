@@ -1,7 +1,11 @@
-import { PR } from '../utils/products';
+import { PR, Product } from '../utils/products';
 import { Link } from 'react-router-dom';
 
-function CheckoutMock({ cart }) {
+export interface CheckoutMockProps {
+  cart: Record<string, number>;
+}
+
+const CheckoutMock: React.FC<CheckoutMockProps> = ({ cart }) => {
   const items = Object.entries(cart || {});
   const qty = items.reduce((sum, [, q]) => sum + q, 0);
   const total = items.reduce((sum, [id, q]) => sum + PR[id].price * q, 0);
@@ -10,7 +14,7 @@ function CheckoutMock({ cart }) {
     <div style={{ paddingTop: '120px', minHeight: '100vh', background: 'var(--gris)', paddingBottom: '80px' }}>
       <div style={{ maxWidth: '800px', margin: '0 auto', background: '#fff', padding: '40px', borderRadius: '8px', boxShadow: '0 4px 12px rgba(0,0,0,0.05)' }}>
         <h1 style={{ fontSize: '32px', marginBottom: '24px', fontWeight: '900' }}>Paiement Sécurisé</h1>
-        
+
         {qty === 0 ? (
           <div>
             <p style={{ marginBottom: '24px' }}>Votre panier est vide.</p>
@@ -27,7 +31,7 @@ function CheckoutMock({ cart }) {
                 <input type="text" placeholder="Code Postal" style={{ padding: '12px', border: '1px solid #ccc' }} />
                 <input type="text" placeholder="Ville" style={{ padding: '12px', border: '1px solid #ccc' }} />
               </form>
-              
+
               <h2 style={{ fontSize: '20px', marginTop: '32px', marginBottom: '16px', fontWeight: '700' }}>Carte Bancaire</h2>
               <div style={{ padding: '20px', border: '1px solid #eee', background: '#fafafa' }}>
                 <p style={{ fontSize: '14px', color: '#666', marginBottom: '12px' }}>Simulation Stripe / PayPal</p>
@@ -42,12 +46,15 @@ function CheckoutMock({ cart }) {
             <div>
               <h2 style={{ fontSize: '20px', marginBottom: '16px', fontWeight: '700' }}>Récapitulatif</h2>
               <div style={{ background: '#f9f9f9', padding: '24px' }}>
-                {items.map(([id, q]) => (
-                  <div key={id} style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '12px' }}>
-                    <span>{PR[id].name} × {q}</span>
-                    <strong>{(PR[id].price * q).toFixed(2).replace('.', ',')} €</strong>
-                  </div>
-                ))}
+                {items.map(([id, q]) => {
+                  const product: Product = PR[id];
+                  return (
+                    <div key={id} style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '12px' }}>
+                      <span>{product.name} × {q}</span>
+                      <strong>{(product.price * q).toFixed(2).replace('.', ',')} €</strong>
+                    </div>
+                  );
+                })}
                 <div style={{ borderTop: '2px solid var(--noir)', paddingTop: '16px', marginTop: '16px', display: 'flex', justifyContent: 'space-between', fontSize: '24px', fontWeight: '900' }}>
                   <span>Total TTC</span>
                   <span>{total.toFixed(2).replace('.', ',')} €</span>
@@ -63,7 +70,11 @@ function CheckoutMock({ cart }) {
                 </ul>
               </div>
 
-              <button className="btn-fill" style={{ width: '100%', marginTop: '24px', padding: '16px', fontSize: '18px' }} onClick={() => alert('Paiement simulé avec succès !')}>
+              <button
+                className="btn-fill"
+                style={{ width: '100%', marginTop: '24px', padding: '16px', fontSize: '18px' }}
+                onClick={() => alert('Paiement simulé avec succès !')}
+              >
                 Payer {total.toFixed(2).replace('.', ',')} €
               </button>
             </div>
@@ -72,6 +83,6 @@ function CheckoutMock({ cart }) {
       </div>
     </div>
   );
-}
+};
 
 export default CheckoutMock;
