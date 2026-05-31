@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import blondeImg from '../assets/images/BOUTEILLES/BLONDE/_LAMIE_BLONDE.png';
 import blancheImg from '../assets/images/BOUTEILLES/BLANCHE/_LAMIE_BLANCHE.png';
@@ -24,7 +24,20 @@ import m1Jaune from '../assets/images/ARTISAN/COULEURS/JAUNE/SVG/ARTISAN-01_JAUN
 import m2Jaune from '../assets/images/ARTISAN/COULEURS/JAUNE/SVG/ARTISAN-02_JAUNE.svg';
 import m3Jaune from '../assets/images/ARTISAN/COULEURS/JAUNE/SVG/ARTISAN-03_JAUNE.svg';
 
-const slides = [
+interface Slide {
+  id: string;
+  name: string;
+  desc: string;
+  alc: string;
+  img: string;
+  bg: string;
+  navColor: string;
+  labelColor: string;
+  logo: string;
+  mascots: [string, string, string];
+}
+
+const slides: Slide[] = [
   {
     id: 'blanche',
     name: 'Blanche',
@@ -33,7 +46,7 @@ const slides = [
     img: blancheImg,
     bg: "linear-gradient(135deg, #A4D8DD, #75A9B2)",
     navColor: "rgba(164, 216, 221, 0.96)",
-    labelColor: "#d3741c", // Exact Orange from SVG
+    labelColor: "#d3741c",
     logo: logoOrange,
     mascots: [m1Orange, m2Orange, m3Orange]
   },
@@ -45,7 +58,7 @@ const slides = [
     img: blondeImg,
     bg: "linear-gradient(135deg, #FDECB2, #F4D068)",
     navColor: "rgba(253, 236, 178, 0.96)",
-    labelColor: "#c73176", // Exact Rose from SVG
+    labelColor: "#c73176",
     logo: logoRose,
     mascots: [m1Rose, m2Rose, m3Rose]
   },
@@ -57,14 +70,14 @@ const slides = [
     img: ipaImg,
     bg: "linear-gradient(135deg, #78B57D, #55965A)",
     navColor: "rgba(120, 181, 125, 0.96)",
-    labelColor: "#fae000", // Exact Jaune from SVG
+    labelColor: "#fae000",
     logo: logoJaune,
     mascots: [m1Jaune, m2Jaune, m3Jaune]
   }
 ];
 
-function Hero() {
-  const [current, setCurrent] = useState(0);
+const Hero: React.FC = () => {
+  const [current, setCurrent] = useState<number>(0);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -73,15 +86,22 @@ function Hero() {
     return () => clearInterval(timer);
   }, []);
 
-  const slide = slides[current];
+  const slide: Slide = slides[current];
 
   useEffect(() => {
-    window.dispatchEvent(new CustomEvent('heroBgChange', { detail: slide.navColor }));
+    window.dispatchEvent(new CustomEvent<string>('heroBgChange', { detail: slide.navColor }));
   }, [slide]);
 
   useEffect(() => {
-    return () => window.dispatchEvent(new CustomEvent('heroBgChange', { detail: null }));
+    return () => window.dispatchEvent(new CustomEvent<null>('heroBgChange', { detail: null }));
   }, []);
+
+  const btnStyle = {
+    '--btn-color': slide.labelColor,
+    borderColor: slide.labelColor,
+    color: slide.labelColor,
+    background: 'transparent'
+  } as CSSProperties & { '--btn-color': string };
 
   return (
     <section id="hero" style={{ background: slide.bg, transition: 'background 0.8s ease' }}>
@@ -95,15 +115,7 @@ function Hero() {
               <p className="h-desc">{slide.desc}</p>
               <div className="h-bottom-row">
                 <p className="h-alc">{slide.alc}</p>
-                <Link
-                  to="/boutique"
-                  className="h-btn"
-                  style={{
-                    '--btn-color': slide.labelColor,
-                    borderColor: slide.labelColor,
-                    color: slide.labelColor,
-                    background: 'transparent'
-                  }}>
+                <Link to="/boutique" className="h-btn" style={btnStyle}>
                   Je découvre
                 </Link>
               </div>
@@ -121,10 +133,8 @@ function Hero() {
           <img key={slide.id + '-m2'} src={slide.mascots[1]} className="floating-mascot m-2" alt="Artisan 2" />
         </div>
       </div>
-
-
     </section>
   );
-}
+};
 
 export default Hero;
