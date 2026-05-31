@@ -1,14 +1,14 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import logoSVG from '../assets/images/LOGOS/LOGO_LAMIE_HORIZONTAL/NOIR/LOGO_LAMIE_HORIZONTAL.svg';
 import masc1 from '../assets/images/ARTISAN/NOIR/SVG/ARTISAN-01.svg';
 import masc2 from '../assets/images/ARTISAN/NOIR/SVG/ARTISAN-02.svg';
 import masc3 from '../assets/images/ARTISAN/NOIR/SVG/ARTISAN-03.svg';
 
-function Footer() {
-  const [subscribed, setSubscribed] = useState(false);
-  const [mascIdx, setMascIdx] = useState(0);
-  const mascots = [masc1, masc2, masc3];
+const Footer: React.FC = () => {
+  const [subscribed, setSubscribed] = useState<boolean>(false);
+  const [mascIdx, setMascIdx] = useState<number>(0);
+  const mascots: string[] = [masc1, masc2, masc3];
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -17,22 +17,22 @@ function Footer() {
     return () => clearInterval(interval);
   }, []);
 
-  const handleSubscribe = () => {
+  const handleSubscribe = (): void => {
     setSubscribed(true);
   };
 
   return (
     <footer id="footer">
       <div className="footer-layout">
-        
+
         {/* Partie Gauche : Navigation Narrative, logo, paiement sécurisé */}
         <div className="footer-left" style={{ position: 'relative' }}>
           {/* Logo en Filigrane */}
           <img src={logoSVG} alt="" style={{ position: 'absolute', top: '-5%', left: '-5%', width: '600px', opacity: '0.04', pointerEvents: 'none', zIndex: '0' }} />
-          
+
           <div className="fl-top" style={{ display: 'flex', flexDirection: 'column', zIndex: '1', position: 'relative', marginBottom: '40px' }}>
             <img src={logoSVG} alt="La Mie Logo" style={{ width: '100%', maxWidth: '120px', height: 'auto', marginBottom: '24px', marginTop: '3%' }} />
-            
+
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '80px', rowGap: '40px' }}>
               {/* Colonne 1 : Pages */}
               <div className="classic-nav" style={{ display: 'flex', flexDirection: 'column', gap: '6px', minWidth: '200px' }}>
@@ -43,7 +43,7 @@ function Footer() {
                 <Link to="/ou-nous-trouver" className="d-link">Où nous trouver ?</Link>
                 <Link to="/devenir-revendeur" className="d-link">Espace Pro / Revendeurs</Link>
                 <Link to="/contact" className="d-link">Nous contacter</Link>
-                
+
                 <div style={{ display: 'flex', flexDirection: 'row', flexWrap: 'wrap', gap: '12px', marginTop: '32px' }}>
                   <a href="https://instagram.com/lamiebiere" target="_blank" rel="noreferrer" className="social-pill">
                     <span className="sp-name" style={{ display: 'flex', alignItems: 'center' }}>
@@ -113,12 +113,12 @@ function Footer() {
 
           <div className="f-comic-box f-news">
             <div className="mascot-crossfade" style={{ marginBottom: '6px', width: '50px', height: '50px' }}>
-              {mascots.map((src, i) => (
-                <img 
+              {mascots.map((src: string, i: number) => (
+                <img
                   key={i}
-                  src={src} 
-                  className={`nl-msc crossfade-msc ${i === mascIdx ? 'active' : ''}`} 
-                  alt="Mascot Newsletter" 
+                  src={src}
+                  className={`nl-msc crossfade-msc ${i === mascIdx ? 'active' : ''}`}
+                  alt="Mascot Newsletter"
                 />
               ))}
             </div>
@@ -127,8 +127,8 @@ function Footer() {
             </h4>
             <div className="nl-form" style={{ display: 'flex', gap: '10px', width: '100%', maxWidth: '360px', margin: '0 auto', flexDirection: 'column' }}>
               <input className="nl-in" type="email" placeholder="ton@email.fr" style={{ padding: '12px 16px', fontSize: '14px', borderRadius: '6px' }} />
-              <button 
-                className="nl-btn" 
+              <button
+                className="nl-btn"
                 onClick={handleSubscribe}
                 style={subscribed ? { background: 'var(--noir)', color: 'var(--y)', padding: '12px 24px', fontSize: '14px', borderRadius: '6px' } : { padding: '12px 24px', fontSize: '14px', borderRadius: '6px' }}
               >
@@ -143,6 +143,6 @@ function Footer() {
       <span className="fleg">L'abus d'alcool est dangereux pour la santé. À consommer avec modération. Interdit aux mineurs de moins de 18 ans.</span>
     </footer>
   );
-}
+};
 
 export default Footer;
