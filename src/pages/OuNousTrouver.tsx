@@ -1,4 +1,4 @@
-function OuNousTrouver() {
+const OuNousTrouver: React.FC = () => {
   return (
     <div style={{ paddingTop: '100px', minHeight: '100vh', background: 'var(--gris)' }}>
       <div style={{ maxWidth: '800px', margin: '0 auto', padding: '40px 20px', textAlign: 'center' }}>
@@ -9,6 +9,6 @@ function OuNousTrouver() {
       </div>
     </div>
   );
-}
+};
 
 export default OuNousTrouver;

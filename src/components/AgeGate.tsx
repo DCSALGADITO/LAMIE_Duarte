@@ -5,12 +5,12 @@ import mascSVG from '../assets/images/ARTISAN/NOIR/SVG/ARTISAN-03.svg';
 const AGE_GATE_KEY = 'lamie_age_confirmed';
 const AGE_GATE_DURATION = 30 * 24 * 60 * 60 * 1000;
 
-function AgeGate() {
-  const [isVisible, setIsVisible] = useState(true);
-  const [isOut, setIsOut] = useState(false);
+const AgeGate: React.FC = () => {
+  const [isVisible, setIsVisible] = useState<boolean>(true);
+  const [isOut, setIsOut] = useState<boolean>(false);
 
   useEffect(() => {
-    const stored = localStorage.getItem(AGE_GATE_KEY);
+    const stored: string | null = localStorage.getItem(AGE_GATE_KEY);
     if (stored) {
       const ts = parseInt(stored, 10);
       if (Date.now() - ts < AGE_GATE_DURATION) {
@@ -19,7 +19,7 @@ function AgeGate() {
     }
   }, []);
 
-  const handleEnter = () => {
+  const handleEnter = (): void => {
     localStorage.setItem(AGE_GATE_KEY, String(Date.now()));
     setIsOut(true);
     setTimeout(() => {
@@ -27,7 +27,7 @@ function AgeGate() {
     }, 560);
   };
 
-  const handleRefuse = () => {
+  const handleRefuse = (): void => {
     window.location.href = 'https://www.google.com';
   };
 
@@ -52,6 +52,6 @@ function AgeGate() {
       <p className="g-legal">L'abus d'alcool est dangereux pour la santé, consommez avec modération.<br />La vente d'alcool est <strong>interdite aux mineurs</strong>. En continuant, vous certifiez avoir 18 ans ou plus.</p>
     </div>
   );
-}
+};
 
 export default AgeGate;

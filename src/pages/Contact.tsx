@@ -1,6 +1,12 @@
+import { FormEvent } from 'react';
 import Newsletter from '../components/Newsletter';
 
-function Contact() {
+const Contact: React.FC = () => {
+  const handleSubmit = (e: FormEvent<HTMLFormElement>): void => {
+    e.preventDefault();
+    alert('Message envoyé avec succès !');
+  };
+
   return (
     <div style={{ paddingTop: '100px', minHeight: '100vh', background: 'var(--gris)' }}>
       <div style={{ maxWidth: '800px', margin: '0 auto', padding: '40px 20px', textAlign: 'center' }}>
@@ -9,7 +15,10 @@ function Contact() {
           Vous avez une question, une proposition de partenariat ou vous souhaitez simplement nous faire un coucou ? Écrivez-nous !
         </p>
 
-        <form style={{ background: '#fff', padding: '40px', borderRadius: '16px', boxShadow: '0 8px 32px rgba(0,0,0,0.05)', textAlign: 'left', marginBottom: '64px' }} onSubmit={(e) => { e.preventDefault(); alert('Message envoyé avec succès !'); }}>
+        <form
+          style={{ background: '#fff', padding: '40px', borderRadius: '16px', boxShadow: '0 8px 32px rgba(0,0,0,0.05)', textAlign: 'left', marginBottom: '64px' }}
+          onSubmit={handleSubmit}
+        >
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px', marginBottom: '24px' }}>
             <div>
               <label style={{ display: 'block', marginBottom: '8px', fontWeight: '700' }}>Prénom</label>
@@ -26,7 +35,7 @@ function Contact() {
           </div>
           <div style={{ marginBottom: '32px' }}>
             <label style={{ display: 'block', marginBottom: '8px', fontWeight: '700' }}>Message</label>
-            <textarea required rows="5" style={{ width: '100%', padding: '16px', borderRadius: '8px', border: '1px solid #ddd', fontSize: '16px', fontFamily: 'inherit', resize: 'vertical' }} placeholder="Votre message..."></textarea>
+            <textarea required rows={5} style={{ width: '100%', padding: '16px', borderRadius: '8px', border: '1px solid #ddd', fontSize: '16px', fontFamily: 'inherit', resize: 'vertical' }} placeholder="Votre message..."></textarea>
           </div>
           <button type="submit" className="btn-fill" style={{ width: '100%', padding: '20px', fontSize: '18px' }}>
             Envoyer mon message
@@ -48,11 +57,11 @@ function Contact() {
           </div>
         </div>
       </div>
-      
+
       {/* On ajoute le module Newsletter à la fin de la page de contact */}
       <Newsletter />
     </div>
   );
-}
+};
 
 export default Contact;

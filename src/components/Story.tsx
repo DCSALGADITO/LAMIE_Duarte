@@ -2,7 +2,7 @@ import mascSVG1 from '../assets/images/ARTISAN/NOIR/SVG/ARTISAN-01.svg';
 import mascSVG2 from '../assets/images/ARTISAN/NOIR/SVG/ARTISAN-02.svg';
 import mascSVG3 from '../assets/images/ARTISAN/NOIR/SVG/ARTISAN-03.svg';
 
-function Story() {
+const Story: React.FC = () => {
   return (
     <section id="story">
       <div className="story-top">
@@ -44,6 +44,6 @@ function Story() {
       </div>
     </section>
   );
-}
+};
 
 export default Story;
