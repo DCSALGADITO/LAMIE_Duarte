@@ -18,10 +18,11 @@ import ArchiveBoutique from './pages/ArchiveBoutique';
 
 const CART_KEY = 'lamie_cart';
 
-function ScrollToTop() {
+type CartState = Record<string, number>;
+
+function ScrollToTop(): null {
   const { pathname } = useLocation();
   useEffect(() => {
-    // Timeout ensures React has completed rendering the new route
     setTimeout(() => {
       window.scrollTo({ top: 0, behavior: 'instant' });
       document.documentElement.scrollTo({ top: 0, behavior: 'instant' });
@@ -31,16 +32,16 @@ function ScrollToTop() {
   return null;
 }
 
-function App() {
-  const [cart, setCart] = useState({});
-  const [isCartOpen, setIsCartOpen] = useState(false);
+function App(): JSX.Element {
+  const [cart, setCart] = useState<CartState>({});
+  const [isCartOpen, setIsCartOpen] = useState<boolean>(false);
 
   useEffect(() => {
     try {
       const raw = localStorage.getItem(CART_KEY);
       if (raw) {
-        const parsed = JSON.parse(raw);
-        const newCart = {};
+        const parsed: CartState = JSON.parse(raw);
+        const newCart: CartState = {};
         Object.keys(parsed).forEach(id => {
           if (PR[id] && typeof parsed[id] === 'number' && parsed[id] > 0) {
             newCart[id] = parsed[id];
@@ -57,7 +58,6 @@ function App() {
     localStorage.setItem(CART_KEY, JSON.stringify(cart));
   }, [cart]);
 
-  // Scroll animations observer
   useEffect(() => {
     const handleScroll = () => {
       document.querySelectorAll('.rv,.stg').forEach(el => {
@@ -74,16 +74,16 @@ function App() {
         }
       });
     }, 100);
-    
+
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const addToCart = (id) => {
+  const addToCart = (id: string): void => {
     setCart(prev => ({ ...prev, [id]: (prev[id] || 0) + 1 }));
     setIsCartOpen(true);
   };
 
-  const updQty = (id, delta) => {
+  const updQty = (id: string, delta: number): void => {
     setCart(prev => {
       const newCart = { ...prev };
       const nextQty = Math.max(0, (newCart[id] || 0) + delta);
@@ -103,11 +103,11 @@ function App() {
       <ScrollToTop />
       <Loader />
       <AgeGate />
-      
+
       <div id="overlay" className={isCartOpen ? 'on' : ''} onClick={() => setIsCartOpen(false)}></div>
-      
+
       <Navbar cartItemsCount={cartItemsCount} openCart={() => setIsCartOpen(true)} />
-      
+
       <main>
         <Routes>
           <Route path="/" element={<Home cart={cart} addToCart={addToCart} />} />
@@ -123,11 +123,11 @@ function App() {
 
       <Footer />
 
-      <Cart 
-        isOpen={isCartOpen} 
-        closeCart={() => setIsCartOpen(false)} 
-        cart={cart} 
-        updQty={updQty} 
+      <Cart
+        isOpen={isCartOpen}
+        closeCart={() => setIsCartOpen(false)}
+        cart={cart}
+        updQty={updQty}
       />
     </>
   );

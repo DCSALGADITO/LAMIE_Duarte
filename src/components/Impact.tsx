@@ -17,8 +17,6 @@ function Impact({ cart, hideCalculator, onlyCalculator }) {
             <div className="impact-bg">IMPACT</div>
             <div style={{ position: 'relative', zIndex: 1 }}>
               <p className="impact-ey">Une bière, deux coups</p>
-              <h2 className="impact-h">CHAQUE BOUTEILLE<br /><em>A UN DOUBLE IMPACT</em></h2>
-              <p className="impact-tagline">Boire La Mie, c'est agir deux fois : pour la planète et pour autrui. <br />Et en plus, c'est bon et c'est français. Pas mal, non ?</p>
             </div>
           </div>
 
