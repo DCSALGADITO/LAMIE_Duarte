@@ -53,6 +53,7 @@ const Roadmap: React.FC = () => {
         <p className="s-sub">Quatre étapes simples pour transformer un produit du quotidien en une boisson d'exception.</p>
       </div>
 
+      <div className="rm-winding-container">
       <div className="rm-winding-svg-wrapper">
         <svg className="rm-winding-svg" viewBox="0 0 1000 300" preserveAspectRatio="none">
           <defs>
@@ -126,7 +127,6 @@ const Roadmap: React.FC = () => {
         </svg>
       </div>
 
-      <div className="rm-winding-container">
         {/* The 4 Steps laid over the path */}
         <div className="rm-winding-nodes">
           {steps.map((step: Step, idx: number) => {
