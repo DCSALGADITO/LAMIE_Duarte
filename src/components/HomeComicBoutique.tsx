@@ -1,11 +1,14 @@
-import React from 'react';
-import { PR } from '../utils/products';
+import { PR, Product } from '../utils/products';
 
-function HomeComicBoutique({ addToCart }) {
-  const productsList = Object.values(PR);
-  
+export interface HomeComicBoutiqueProps {
+  addToCart: (id: string) => void;
+}
+
+const HomeComicBoutique: React.FC<HomeComicBoutiqueProps> = ({ addToCart }) => {
+  const productsList: Product[] = Object.values(PR);
+
   // Couleurs de fond pour le style BD
-  const bgColors = ['var(--y)', 'var(--rose)', 'var(--bleu)'];
+  const bgColors: string[] = ['var(--y)', 'var(--rose)', 'var(--bleu)'];
 
   return (
     <section id="home-comic-boutique" style={{ position: 'relative' }}>
@@ -14,9 +17,9 @@ function HomeComicBoutique({ addToCart }) {
         <h2 className="hcb-title">Notre Gamme</h2>
         <p className="hcb-subtitle">Découvrez nos 3 recettes artisanales et engagées !</p>
       </div>
-      
+
       <div className="hcb-grid stg">
-        {productsList.map((product, index) => {
+        {productsList.map((product: Product, index: number) => {
           const bgColor = bgColors[index % bgColors.length];
           return (
             <div key={product.id} className="hcb-panel" style={{ backgroundColor: bgColor }}>
@@ -45,6 +48,6 @@ function HomeComicBoutique({ addToCart }) {
       </div>
     </section>
   );
-}
+};
 
 export default HomeComicBoutique;
