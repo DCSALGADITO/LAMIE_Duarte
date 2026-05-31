@@ -166,7 +166,8 @@ nav.up{background:rgba(245,239,160,.97);backdrop-filter:blur(12px);padding:12px 
   min-height: 100vh;
   background-color: var(--blanc);
   position: relative;
-  overflow: hidden;
+  overflow: visible;
+  isolation: isolate;
 }
 
 /* Subtle background circles like in the image */
@@ -205,7 +206,7 @@ nav.up{background:rgba(245,239,160,.97);backdrop-filter:blur(12px);padding:12px 
   margin: 0;
   position: relative;
   height: 500px;
-  z-index: 2;
+  z-index: 10;
 }
 
 .rm-winding-svg-wrapper {
@@ -233,11 +234,20 @@ nav.up{background:rgba(245,239,160,.97);backdrop-filter:blur(12px);padding:12px 
   display: flex;
   justify-content: space-between;
   z-index: 2;
+  pointer-events: none;
 }
 
 .rm-winding-node {
   flex: 1;
   position: relative;
+  pointer-events: auto;
+}
+
+/* node-down sits below the SVG path visually — force it above */
+.rm-winding-node.node-down {
+  position: relative;
+  z-index: 50;
+  isolation: isolate;
 }
 
 /* We remove .node-down / .node-up transforms because we will use absolute positioning */
@@ -256,10 +266,10 @@ nav.up{background:rgba(245,239,160,.97);backdrop-filter:blur(12px);padding:12px 
   align-items: center;
   justify-content: center;
   box-shadow: 4px 4px 0px var(--noir);
-  z-index: 3;
+  z-index: 6;
 }
 
-.node-down .rm-winding-pin { top: 345px; }
+.node-down .rm-winding-pin { top: 345px; z-index: 52; }
 .node-up .rm-winding-pin { top: 145px; }
 
 .rm-winding-pin-inner {
@@ -284,11 +294,11 @@ nav.up{background:rgba(245,239,160,.97);backdrop-filter:blur(12px);padding:12px 
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 2;
+  z-index: 4;
   transition: transform 0.2s, box-shadow 0.2s;
 }
 
-.node-down .rm-winding-content { bottom: 200px; }
+.node-down .rm-winding-content { bottom: 200px; z-index: 51; }
 .node-up .rm-winding-content { top: 190px; }
 
 /* Increase height of Step 2 specifically (+50%) */
