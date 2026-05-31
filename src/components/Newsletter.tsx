@@ -1,12 +1,20 @@
-import React, { useState } from 'react';
+import { useState, FormEvent, ChangeEvent, MouseEvent } from 'react';
 
-function Newsletter() {
-  const [email, setEmail] = useState('');
+const Newsletter: React.FC = () => {
+  const [email, setEmail] = useState<string>('');
 
-  const handleSubmit = (e) => {
+  const handleSubmit = (e: FormEvent<HTMLFormElement>): void => {
     e.preventDefault();
     alert('Merci pour votre inscription à la newsletter !');
     setEmail('');
+  };
+
+  const handleMouseOver = (e: MouseEvent<HTMLButtonElement>): void => {
+    e.currentTarget.style.transform = 'scale(1.05)';
+  };
+
+  const handleMouseOut = (e: MouseEvent<HTMLButtonElement>): void => {
+    e.currentTarget.style.transform = 'scale(1)';
   };
 
   return (
@@ -22,7 +30,7 @@ function Newsletter() {
           <input
             type="email"
             value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            onChange={(e: ChangeEvent<HTMLInputElement>) => setEmail(e.target.value)}
             placeholder="votre@email.com"
             required
             style={{
@@ -49,8 +57,8 @@ function Newsletter() {
               textTransform: 'uppercase',
               transition: 'transform 0.2s ease'
             }}
-            onMouseOver={(e) => e.target.style.transform = 'scale(1.05)'}
-            onMouseOut={(e) => e.target.style.transform = 'scale(1)'}
+            onMouseOver={handleMouseOver}
+            onMouseOut={handleMouseOut}
           >
             S'inscrire
           </button>
@@ -58,6 +66,6 @@ function Newsletter() {
       </div>
     </div>
   );
-}
+};
 
 export default Newsletter;

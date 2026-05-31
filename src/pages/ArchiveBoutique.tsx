@@ -1,7 +1,10 @@
-import React from 'react';
 import AppleBeerScroll from '../components/AppleBeerScroll';
 
-function ArchiveBoutique({ addToCart }) {
+export interface ArchiveBoutiqueProps {
+  addToCart: (id: string) => void;
+}
+
+const ArchiveBoutique: React.FC<ArchiveBoutiqueProps> = ({ addToCart }) => {
   return (
     <div style={{ paddingTop: '140px', paddingBottom: '60px', background: 'var(--y)', minHeight: '100vh' }}>
       <div style={{ textAlign: 'center', marginBottom: '20px' }}>
@@ -11,6 +14,6 @@ function ArchiveBoutique({ addToCart }) {
       <AppleBeerScroll addToCart={addToCart} />
     </div>
   );
-}
+};
 
 export default ArchiveBoutique;
