@@ -2,16 +2,7 @@ const HomeImpact: React.FC = () => {
   return (
     <section id="home-impact" className="rv">
       <div className="hi-top">
-        <div className="hi-watermark">IMPACT</div>
         <p className="s-eye">UNE BIÈRE, DEUX COUPS</p>
-        <h2 className="hi-main-title">
-          <span className="text-noir">CHAQUE BOUTEILLE</span><br/>
-          <span className="text-orange">A UN DOUBLE IMPACT</span>
-        </h2>
-        <p className="hi-desc-top">
-          Boire La Mie, c'est agir deux fois : pour la planète et pour autrui.<br/>
-          Et en plus, c'est bon et c'est français. Pas mal, non ?
-        </p>
       </div>
 
       <div className="hi-bottom">

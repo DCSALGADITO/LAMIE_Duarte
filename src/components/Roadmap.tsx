@@ -1,4 +1,5 @@
 import { JSX } from 'react';
+import breadBg from '../assets/images/PAINS/NOIR/SVG/PAINS_DEBOUT_NOIR.svg';
 
 const IconBread = (): JSX.Element => (
   <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" strokeWidth="2.5" fill="none" strokeLinecap="round" strokeLinejoin="round">
@@ -47,6 +48,12 @@ const Roadmap: React.FC = () => {
 
   return (
     <section id="roadmap" className="rv rm-winding-section">
+      {/* Pains décoratifs en arrière-plan (colorisés en orange pour mieux matcher la charte) */}
+      <div className="rm-bg-breads" style={{ position: 'absolute', inset: 0, overflow: 'hidden', pointerEvents: 'none', zIndex: 0 }}>
+        <div style={{ position: 'absolute', width: '450px', height: '450px', top: '5%', left: '-5%', opacity: 0.08, transform: 'rotate(15deg)', backgroundColor: 'var(--orange)', WebkitMask: `url(${breadBg}) center / contain no-repeat`, mask: `url(${breadBg}) center / contain no-repeat` }} />
+        <div style={{ position: 'absolute', width: '600px', height: '600px', bottom: '-5%', right: '-5%', opacity: 0.06, transform: 'rotate(-10deg)', backgroundColor: 'var(--orange)', WebkitMask: `url(${breadBg}) center / contain no-repeat`, mask: `url(${breadBg}) center / contain no-repeat` }} />
+      </div>
+
       <div className="rm-intro rm-winding-intro">
         <p className="s-eye">Notre démarche</p>
         <h2 className="s-tit">De la boulangerie à la bouteille</h2>

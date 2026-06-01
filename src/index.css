@@ -57,8 +57,8 @@ nav.up{background:rgba(245,239,160,.97);backdrop-filter:blur(12px);padding:12px 
 .ncart{display:flex;align-items:center;gap:8px;background:var(--noir);color:var(--y);font-family:'Excon',sans-serif;font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;padding:11px 26px;border:none;cursor:pointer;transition:background .2s}
 .ncart:hover{background:var(--noir);color:#fff;transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,0.15)}
 .nbadge{background:var(--orange);color:#fff;width:22px;height:22px;border-radius:50%;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center}
-.nrevendeur{color:var(--noir);text-decoration:none;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:1;transition:opacity .2s}
-.nrevendeur:hover{opacity:.6}
+.nrevendeur{color:var(--noir);text-decoration:none;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;transition:all .2s;border:1.5px solid var(--noir);padding:8px 16px;border-radius:4px}
+.nrevendeur:hover{background:var(--noir);color:var(--y)}
 
 /* HERO */
 #hero{min-height:100vh;background:var(--y);display:flex;flex-direction:column;position:relative;overflow:hidden}
@@ -161,7 +161,7 @@ nav.up{background:rgba(245,239,160,.97);backdrop-filter:blur(12px);padding:12px 
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: 40px 0;
+  padding: 20px 0 60px;
   width: 100%;
   min-height: 100vh;
   background-color: var(--blanc);
@@ -170,29 +170,16 @@ nav.up{background:rgba(245,239,160,.97);backdrop-filter:blur(12px);padding:12px 
   isolation: isolate;
 }
 
-/* Subtle background circles like in the image */
-.rm-winding-section::before,
-.rm-winding-section::after {
-  content: '';
-  position: absolute;
-  border-radius: 50%;
-  background: rgba(0,0,0,0.03);
-  z-index: 0;
-}
-.rm-winding-section::before {
-  width: 300px; height: 300px; top: 10%; left: 5%;
-}
-.rm-winding-section::after {
-  width: 400px; height: 400px; bottom: -10%; right: -5%;
-}
+
 
 .rm-winding-intro {
   text-align: center;
-  margin-bottom: 40px;
+  margin-bottom: 60px;
   max-width: 800px;
   width: 100%;
   position: relative;
   z-index: 2;
+  transform: translateY(-40px);
 }
 
 .rm-winding-intro .s-sub {
@@ -283,12 +270,15 @@ nav.up{background:rgba(245,239,160,.97);backdrop-filter:blur(12px);padding:12px 
 
 .rm-winding-content {
   background: #fff;
-  border-radius: 16px;
-  padding: 24px;
-  width: 260px;
+  border-radius: 12px;
+  padding: 16px;
+  width: max-content;
+  min-width: 180px;
+  max-width: 240px;
   border: 3px solid var(--noir);
   box-shadow: 6px 6px 0px var(--noir);
-  text-align: center; /* CENTERED TEXT */
+  text-align: center;
+  hyphens: auto;
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
@@ -296,18 +286,10 @@ nav.up{background:rgba(245,239,160,.97);backdrop-filter:blur(12px);padding:12px 
   transition: transform 0.2s, box-shadow 0.2s;
 }
 
-.node-down .rm-winding-content { bottom: 190px; top: auto; z-index: 51; }
-.node-up .rm-winding-content { top: 174px; }
+.node-down .rm-winding-content { bottom: 276px; top: auto; z-index: 51; }
+.node-up .rm-winding-content { top: 258px; }
 
-/* Increase height of Step 2 specifically (+50%) */
-.rm-winding-node:nth-child(2) .rm-winding-content {
-  padding-top: 48px;
-  padding-bottom: 48px;
-  min-height: 240px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
+/* Step 2 — no special override needed */
 
 .rm-winding-node:hover .rm-winding-content {
   transform: translate(-50%, -4px);
@@ -338,6 +320,7 @@ nav.up{background:rgba(245,239,160,.97);backdrop-filter:blur(12px);padding:12px 
   font-size: 14px;
   color: rgba(0,0,0,0.6);
   line-height: 1.5;
+  text-align: center;
 }
 
 @media (max-width: 1100px) {
@@ -598,18 +581,20 @@ footer{background:var(--noir);color:#fff;padding:64px 48px 36px}
 .h-btn:hover { background: var(--btn-color) !important; color: #fff !important; transform: translateY(-2px); }
 .hs-right {
   position: relative;
-  height: clamp(400px, 60vh, 600px);
+  height: clamp(360px, 58vmin, 680px);
   display: flex;
   align-items: center;
   justify-content: center;
 }
 .h-bottle {
-  height: clamp(400px, 75vh, 800px);
+  height: 130%;
+  width: auto;
+  max-height: clamp(460px, 75vmin, 880px);
   object-fit: contain;
   transform: rotate(15deg);
   position: absolute;
   right: 5%;
-  bottom: clamp(-50px, -10vh, -100px);
+  bottom: clamp(-60px, -12vmin, -120px);
   filter: drop-shadow(-20px 30px 50px rgba(0,0,0,0.2));
   z-index: 2;
 }

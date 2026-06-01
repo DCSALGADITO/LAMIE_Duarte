@@ -42,7 +42,7 @@ const Navbar: React.FC<NavbarProps> = ({ cartItemsCount, openCart }) => {
         <li><Link to="/ou-nous-trouver">Où nous trouver ?</Link></li>
         <li><Link to="/contact">Contact</Link></li>
       </ul>
-      <div className="nright" style={{ display: 'flex', alignItems: 'center', gap: '24px' }}>
+      <div className="nright" style={{ display: 'flex', alignItems: 'center', gap: '3vw' }}>
         <Link to="/devenir-revendeur" className="nrevendeur">Devenir Revendeur</Link>
         <button className="ncart-icon" onClick={openCart} aria-label="Ouvrir le panier">
           <img src={cartIcon} alt="Panier" style={{ width: '32px', height: '32px' }} />
